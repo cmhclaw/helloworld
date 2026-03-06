@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>飞机大战</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="hud-wrap">
+    <h1>✈️ 飞机大战</h1>
+    <div class="hud">
+      <span>分数: <strong id="score">0</strong></span>
+      <span>生命: <strong id="lives">3</strong></span>
+      <span>最高分: <strong id="best">0</strong></span>
+    </div>
+    <p class="tip">操作：← → 移动，空格发射，P 暂停，R 重新开始</p>
+  </div>
+
+  <div class="game-wrap">
+    <canvas id="game" width="420" height="680"></canvas>
+    <div id="overlay" class="overlay hidden">
+      <h2 id="overlayTitle">游戏结束</h2>
+      <p id="overlayText">按 R 重新开始</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

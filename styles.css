@@ -1,0 +1,50 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  min-height: 100vh;
+  color: #e6f1ff;
+  background: radial-gradient(circle at top, #14213d 0%, #0a0f1f 55%, #03050a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+}
+
+h1 { margin: 6px 0 10px; font-size: 28px; }
+.hud-wrap { text-align: center; }
+.hud {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+.tip { margin: 0 0 12px; opacity: 0.8; font-size: 14px; }
+
+.game-wrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08);
+}
+
+canvas {
+  display: block;
+  background: linear-gradient(#091224, #050a16);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(5, 9, 20, 0.72);
+  backdrop-filter: blur(2px);
+}
+.overlay h2 { margin: 0 0 8px; font-size: 34px; }
+.overlay p { margin: 0; font-size: 18px; opacity: 0.9; }
+.hidden { display: none; }
