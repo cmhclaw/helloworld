@@ -7,11 +7,16 @@ const bestEl = document.getElementById('best');
 const overlay = document.getElementById('overlay');
 const overlayTitle = document.getElementById('overlayTitle');
 const overlayText = document.getElementById('overlayText');
+const fireBtn = document.getElementById('fireBtn');
+const pauseBtn = document.getElementById('pauseBtn');
+const restartBtn = document.getElementById('restartBtn');
 
 const W = canvas.width;
 const H = canvas.height;
 
 let keys = {};
+let virtualFire = false;
+let touchDragging = false;
 let bullets = [];
 let enemies = [];
 let particles = [];
@@ -52,6 +57,7 @@ function resetGame() {
   lives = 3;
   gameOver = false;
   paused = false;
+  virtualFire = false;
   frame = 0;
   enemySpawnRate = 50;
   player.x = W / 2 - player.w / 2;
@@ -185,7 +191,7 @@ function update() {
   if (keys['ArrowRight'] || keys['d']) player.x += player.speed;
   player.x = Math.max(0, Math.min(W - player.w, player.x));
 
-  if ((keys[' '] || keys['Space']) && player.cooldown <= 0) {
+  if ((keys[' '] || keys['Space'] || virtualFire) && player.cooldown <= 0) {
     shoot();
     player.cooldown = 10;
   }
@@ -294,15 +300,64 @@ function gameLoop() {
   requestAnimationFrame(gameLoop);
 }
 
+function togglePause() {
+  if (gameOver) return;
+  paused = !paused;
+  if (paused) showOverlay('已暂停', '按 P 或“暂停”继续');
+  else hideOverlay();
+}
+
+function movePlayerToClientX(clientX) {
+  const rect = canvas.getBoundingClientRect();
+  const ratio = W / rect.width;
+  const x = (clientX - rect.left) * ratio;
+  player.x = Math.max(0, Math.min(W - player.w, x - player.w / 2));
+}
+
+function setupTouchControls() {
+  if (fireBtn) {
+    const startFire = e => {
+      e.preventDefault();
+      virtualFire = true;
+    };
+    const stopFire = e => {
+      e.preventDefault();
+      virtualFire = false;
+    };
+
+    fireBtn.addEventListener('pointerdown', startFire);
+    fireBtn.addEventListener('pointerup', stopFire);
+    fireBtn.addEventListener('pointercancel', stopFire);
+    fireBtn.addEventListener('pointerleave', stopFire);
+  }
+
+  if (pauseBtn) pauseBtn.addEventListener('click', togglePause);
+  if (restartBtn) restartBtn.addEventListener('click', resetGame);
+
+  canvas.addEventListener('pointerdown', e => {
+    touchDragging = true;
+    movePlayerToClientX(e.clientX);
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    if (!touchDragging) return;
+    movePlayerToClientX(e.clientX);
+  });
+
+  const stopDrag = () => {
+    touchDragging = false;
+  };
+
+  canvas.addEventListener('pointerup', stopDrag);
+  canvas.addEventListener('pointercancel', stopDrag);
+  canvas.addEventListener('pointerleave', stopDrag);
+}
+
 document.addEventListener('keydown', e => {
   keys[e.key] = true;
 
   if (e.key === 'p' || e.key === 'P') {
-    if (!gameOver) {
-      paused = !paused;
-      if (paused) showOverlay('已暂停', '按 P 继续');
-      else hideOverlay();
-    }
+    togglePause();
   }
 
   if (e.key === 'r' || e.key === 'R') resetGame();
@@ -312,5 +367,6 @@ document.addEventListener('keyup', e => {
   keys[e.key] = false;
 });
 
+setupTouchControls();
 resetGame();
 gameLoop();
